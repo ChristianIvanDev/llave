@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block titulo %}Permitir · Llave{% endblock %}
+{% block cuerpo %}
+<h1>¿Dejas que {{ app.nombre }} use tu cuenta?</h1>
+<p>Entraste como <strong>{{ cuenta.correo }}</strong>. La aplicación podrá:</p>
+<ul>{% for a in alcances %}<li>{{ a }}</li>{% endfor %}</ul>
+<form method="post" action="/permitir" class="fila">
+  <input type="hidden" name="pedido" value="{{ pedido }}">
+  <button name="decide" value="no">No permitir</button>
+  <button name="decide" value="si" class="fuerte">Permitir</button>
+</form>
+{% endblock %}

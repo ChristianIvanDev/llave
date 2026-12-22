@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block titulo %}Entrar · Llave{% endblock %}
+{% block cuerpo %}
+<h1>{% if app %}Entra para seguir a {{ app.nombre }}{% else %}Entra a tu cuenta{% endif %}</h1>
+<form method="post" action="/entrar">
+  <input type="hidden" name="pedido" value="{{ pedido }}">
+  <label>Correo <input name="correo" type="email" autocomplete="username webauthn" value="{{ correo or '' }}" required maxlength="254"></label>
+  <label>Contraseña <input name="clave" type="password" autocomplete="current-password" required maxlength="128"></label>
+  <button class="fuerte">Entrar</button>
+</form>
+<div id="con-passkey" data-pedido="{{ pedido }}" hidden>
+  <button type="button">Entrar con passkey</button>
+  <p class="error" role="alert" hidden></p>
+</div>
+<script type="module" src="/publico/passkey.js"></script>
+{% endblock %}

@@ -1,0 +1,8 @@
+[
+  {
+    "id": "almacen",
+    "nombre": "Almacén",
+    "regresos": ["http://localhost:3000/regreso"],
+    "audiencia": "https://api.almacen.ejemplo.mx"
+  }
+]

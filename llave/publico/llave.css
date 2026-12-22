@@ -1,0 +1,32 @@
+:root {
+  color-scheme: light dark;
+  --fondo: light-dark(#f5f1ee, #1b1215); --superficie: light-dark(#fff, #281b20); --tinta: light-dark(#2b171d, #f3e9e6);
+  --tenue: light-dark(#6d565c, #bba6a8); --borde: light-dark(#d9ccc7, #4a353c); --marca: light-dark(#7a2340, #f0c36a);
+  --sobre: light-dark(#fff, #2b171d); --rojo: light-dark(#a8201a, #ff9c8f);
+  font: 106.25%/1.5 system-ui, sans-serif; background: var(--fondo); color: var(--tinta);
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: clamp(16px, 6vh, 72px) 16px; }
+main { margin: 0 auto; padding: 28px clamp(18px, 4vw, 32px); background: var(--superficie); border: 1px solid var(--borde); border-radius: 14px; }
+.angosta { max-width: 440px; } .ancha { max-width: 720px; }
+.marca { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; font-weight: 700; }
+h1 { margin: 0 0 16px; font-size: 1.6rem; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { margin: 0 0 10px; font-size: 1.1rem; }
+section { padding: 22px 0; border-top: 1px solid var(--borde); }
+section:first-of-type { margin-top: 20px; }
+label { display: grid; gap: 6px; margin-bottom: 14px; font-weight: 600; }
+input { min-height: 46px; padding: 8px 12px; border: 1px solid var(--borde); border-radius: 8px; font: inherit; background: var(--fondo); color: inherit; min-width: 0; }
+button { min-height: 44px; padding: 8px 18px; border: 1px solid var(--borde); border-radius: 8px; font: inherit; font-weight: 600; background: var(--superficie); color: inherit; cursor: pointer; }
+.fuerte { background: var(--marca); border-color: var(--marca); color: var(--sobre); }
+form > .fuerte:not(.fila *), #con-passkey button { width: 100%; }
+#con-passkey { margin-top: 12px; }
+:focus-visible { outline: 3px solid var(--marca); outline-offset: 2px; }
+.fila { display: flex; gap: 10px; } .fila > button { flex: 1; } .entre { justify-content: space-between; align-items: start; }
+.lista { list-style: none; margin: 0 0 14px; padding: 0; }
+.lista li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 0; overflow-wrap: anywhere; }
+.lista li + li { border-top: 1px solid var(--borde); }
+.tenue { color: var(--tenue); } .error { color: var(--rojo); font-weight: 600; }
+.importante { padding: 18px; border: 2px solid var(--marca); border-radius: 10px; }
+.codigos { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; padding: 0; list-style: none; }
+.secreto { overflow-wrap: anywhere; font-size: 1.1rem; }
+a { color: var(--marca); } [hidden] { display: none; }

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Llave{% endblock %}</title>
+  <link rel="icon" href="/publico/llave.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/publico/llave.css">
+</head>
+<body>
+  <main class="{% block ancho %}angosta{% endblock %}">
+    <p class="marca"><img src="/publico/llave.svg" width="32" height="32" alt="">Llave</p>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    {% block cuerpo %}{% endblock %}
+  </main>
+</body>
+</html>

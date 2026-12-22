@@ -1,0 +1,57 @@
+{% extends "base.html" %}{% block titulo %}Mi cuenta · Llave{% endblock %}{% block ancho %}ancha{% endblock %}
+{% block cuerpo %}
+<div class="fila entre"><h1>{{ cuenta.nombre }}</h1><form method="post" action="/salir"><button>Salir</button></form></div>
+<p class="tenue">{{ cuenta.correo }}</p>
+
+{% if respaldo %}
+<section class="importante">
+  <h2>Guarda estos códigos ahora</h2>
+  <p>Cada uno sirve una vez, si pierdes el teléfono. No se vuelven a mostrar.</p>
+  <ul class="codigos">{% for c in respaldo %}<li><code>{{ c }}</code></li>{% endfor %}</ul>
+</section>
+{% endif %}
+
+<section>
+  <h2>Sesiones abiertas</h2>
+  <ul class="lista">
+  {% for s in sesiones %}
+    <li>
+      <span><strong>{{ s.navegador | equipo or 'Navegador desconocido' }}</strong><br><span class="tenue">Vista {{ s.vista | hora }}{% if s.id == actual %} · esta{% endif %}</span></span>
+      {% if s.id != actual %}<form method="post" action="/cuenta/sesiones/cerrar"><input type="hidden" name="sesion" value="{{ s.id }}"><button>Cerrar</button></form>{% endif %}
+    </li>
+  {% endfor %}
+  </ul>
+  {% if sesiones | length > 1 %}<form method="post" action="/cuenta/sesiones/cerrar-otras"><button>Cerrar todas las demás</button></form>{% endif %}
+</section>
+
+<section>
+  <h2>Segundo factor</h2>
+  {% if secreto %}
+  <p>Agrega esta clave en tu aplicación de códigos, o <a href="{{ enlace }}">ábrela en este dispositivo</a>.</p>
+  <p><code class="secreto">{{ secreto }}</code></p>
+  <form method="post" action="/cuenta/segundo/activar">
+    <label>Código que aparece <input name="codigo" inputmode="numeric" autocomplete="one-time-code" required maxlength="20"></label>
+    <button class="fuerte">Activar</button>
+  </form>
+  {% else %}
+  <p>{% if cuenta.con_totp %}Activado con una aplicación de códigos.{% else %}Tu cuenta solo pide contraseña.{% endif %}</p>
+  <form method="post" action="/cuenta/segundo/empezar"><button>{% if cuenta.con_totp %}Cambiar de teléfono{% else %}Activar{% endif %}</button></form>
+  {% endif %}
+</section>
+
+<section>
+  <h2>Passkeys</h2>
+  <ul class="lista">
+  {% for id, nombre in passkeys %}
+    <li><strong>{{ nombre }}</strong><form method="post" action="/cuenta/passkey/borrar"><input type="hidden" name="passkey" value="{{ id }}"><button>Quitar</button></form></li>
+  {% else %}<li>Todavía no tienes.</li>{% endfor %}
+  </ul>
+  <div id="nueva-passkey" hidden><button type="button">Agregar este dispositivo</button><p class="error" role="alert" hidden></p></div>
+</section>
+
+<section>
+  <h2>Aplicaciones a las que puedes entrar</h2>
+  <ul class="lista">{% for nombre, roles in apps %}<li><strong>{{ nombre }}</strong><span class="tenue">{{ roles | join(', ') }}</span></li>{% else %}<li>Ninguna por ahora.</li>{% endfor %}</ul>
+</section>
+<script type="module" src="/publico/passkey.js"></script>
+{% endblock %}

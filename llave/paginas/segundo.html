@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block titulo %}Segundo paso · Llave{% endblock %}
+{% block cuerpo %}
+<h1>Escribe el código de tu teléfono</h1>
+<form method="post" action="/segundo">
+  <input type="hidden" name="pedido" value="{{ pedido }}">
+  <input type="hidden" name="pendiente" value="{{ pendiente }}">
+  <label>Código <input name="codigo" inputmode="numeric" autocomplete="one-time-code" required maxlength="40" autofocus></label>
+  <button class="fuerte">Continuar</button>
+</form>
+<p class="tenue">¿No tienes el teléfono? Escribe uno de tus códigos de respaldo.</p>
+{% endblock %}
