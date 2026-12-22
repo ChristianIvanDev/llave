@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env*
+!.env.example
+*.pem
+*.db
+*.db-*
+node_modules/
+demo/dist/
+demo/public/pyodide/
+*.tsbuildinfo
+*.log
+.DS_Store
+claves/
